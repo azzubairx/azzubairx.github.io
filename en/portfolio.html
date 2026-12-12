@@ -236,7 +236,58 @@
 
       </div>
 
-      <!-- Project 7: Dental Atlas -->
+      <style>
+        .project-pw { --pw-accent: #8A5F1C; --pw-accent-wash: rgba(169, 120, 42, 0.12); --pw-cta: #8A5F1C; }
+        [data-theme="dark"] .project-pw { --pw-accent: #D2A85B; --pw-accent-wash: rgba(210, 168, 91, 0.14); }
+        .project-pw .pw-tag { background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: var(--pw-accent); }
+        .project-pw .pw-cta { background: var(--pw-cta); border: none; box-shadow: 0 10px 20px rgba(169, 120, 42, 0.22); }
+        .project-pw .pw-link { color: var(--pw-accent) !important; border-color: var(--pw-accent) !important; }
+        .project-pw .pw-icon { color: var(--pw-accent); filter: drop-shadow(0 0 22px rgba(169, 120, 42, 0.35)); }
+        .project-pw .pw-glow { background: #A9782A; opacity: 0.16; }
+        .project-pw .pw-mono { font-family: monospace, sans-serif; color: var(--text-muted); font-size: 0.82rem; letter-spacing: 2px; margin-top: 10px; direction: ltr; }
+        .project-pw .pw-name { font-family: Georgia, serif; color: var(--text-main); font-size: 1.6rem; letter-spacing: 1px; }
+      </style>
+
+      <!-- Project 7: PharmaWise -->
+      <div class="project-card project-pw reveal" style="background: linear-gradient(145deg, var(--bg-glass), rgba(0,0,0,0.1)); backdrop-filter: blur(16px); border: 1px solid var(--border-glass); border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap; box-shadow: var(--shadow-glass); transition: transform 0.4s ease, border-color 0.4s ease;" onmouseover="this.style.borderColor='#A9782A'; this.style.transform='translateY(-5px)';" onmouseout="this.style.borderColor='var(--border-glass)'; this.style.transform='translateY(0)';">
+
+        <div class="project-content" style="flex: 1; min-width: 300px; padding: 3rem;">
+          <div class="service-badge" style="position: relative; top: 0; right: 0; display: inline-block; margin-bottom: 15px; background: linear-gradient(135deg, #223C5C, #14263A);">Arabic Pharmacy Reference</div>
+          <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 0.35rem; font-weight: bold;">Pharmacist Reference for Drug Interactions</h3>
+          <span style="display: block; font-size: 1rem; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 1rem;">PharmaWise</span>
+          <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.05rem;">
+            An Arabic-first pharmacy reference covering 295,184 interaction pairs drawn from DDInter 2.0 across 2,290 drugs, each with its severity, its mechanism and a link to the original record. It adds a two-drug checker, a 2,496-node ATC browser, ten clinical calculators, and sections on safety and practice. Search accepts Latin and Arabic names, including common Arabic synonyms. The site is static, serverless and free of trackers.
+          </p>
+          <div class="project-tags" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem;">
+            <span class="pw-tag">Vanilla HTML / CSS / JS</span>
+            <span class="pw-tag">295,184 interaction pairs</span>
+            <span class="pw-tag">ATC classification</span>
+            <span class="pw-tag">Ten clinical calculators</span>
+            <span class="pw-tag">Arabic search with synonyms</span>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://azzubair.ly/pharmawise/" target="_blank" rel="noopener noreferrer" class="btn btn-primary pw-cta" style="padding: 12px 28px; border-radius: 50px; color: #fff;">
+              <i class="fas fa-external-link-alt" aria-hidden="true"></i> Explore the Live Reference
+            </a>
+            <a href="https://github.com/azzubairx/pharmawise" target="_blank" rel="noopener noreferrer" class="btn btn-outline pw-link" style="padding: 12px 28px; border-radius: 50px;">
+              <i class="fab fa-github" style="font-size: 1.2rem;" aria-hidden="true"></i> View the Repository
+            </a>
+          </div>
+        </div>
+
+        <div class="project-image" style="flex: 1; min-width: 300px; background: var(--bg-main); display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--border-glass); position: relative; overflow: hidden; min-height: 300px;">
+          <div class="pw-glow" style="position: absolute; width: 300px; height: 300px; filter: blur(120px); z-index: 0;"></div>
+          <div style="text-align: center; z-index: 1;">
+            <i class="fas fa-capsules pw-icon" style="font-size: 5.5rem; margin-bottom: 18px;" aria-hidden="true"></i>
+            <h4 class="pw-name">PharmaWise</h4>
+            <p class="pw-mono">Interactions · ATC · Calculators</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Project 8: Dental Atlas -->
       <div class="project-card reveal" style="background: linear-gradient(145deg, var(--bg-glass), rgba(0,0,0,0.1)); backdrop-filter: blur(16px); border: 1px solid var(--border-glass); border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap-reverse; box-shadow: var(--shadow-glass); filter: grayscale(0.9); transition: border-color 0.4s ease;">
 
         <div class="project-content" style="flex: 1; min-width: 300px; padding: 3rem;">
