@@ -23,12 +23,7 @@
   <meta name="description" content="مجموعة متكاملة من الخدمات اللغوية والتقنية، تشمل الترجمة التحريرية، هندسة الأوامر (Prompt Engineering)، استشارات الخصوصية، والتنسيق الأكاديمي والديني." />
   <meta name="keywords" content="ترجمة سrt, تحسين مخرجات ChatGPT, دعم فني android, تصميم صور, prompt engineering عربي, تعريب فيديوهات">
   
-  <script>
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    const currentTheme = savedTheme ? savedTheme : (systemPrefersLight ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', currentTheme);
-  </script>
+  <script src="js/theme.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +52,7 @@
         <li><a href="/contact">التواصل والدفع</a></li>
       </ul>
       <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع"><i class="fas fa-moon"></i></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل النمط"><i class="fas fa-circle-half-stroke"></i></button>
         <a href="/en/" class="lang-switch" aria-label="English Version">EN</a>
         <button class="hamburger" id="hamburger" aria-label="القائمة"><i class="fas fa-bars"></i></button>
       </div>
@@ -368,17 +363,6 @@
   <button id="scrollTopBtn" class="scroll-top-btn" aria-label="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
 
   <script>
-    const root = document.documentElement;
-    const toggle = document.getElementById('themeToggle');
-    const icon = toggle.querySelector('i');
-    if (root.getAttribute('data-theme') === 'light') { icon.className = 'fas fa-sun'; } else { icon.className = 'fas fa-moon'; }
-    toggle.addEventListener('click', () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      const newTheme = isDark ? 'light' : 'dark';
-      root.setAttribute('data-theme', newTheme);
-      icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-      localStorage.setItem('theme', newTheme);
-    });
 
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');

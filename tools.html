@@ -27,12 +27,7 @@
   <link rel="alternate" hreflang="en" href="https://azzubair.ly/en/tools" />
   <link rel="alternate" hreflang="x-default" href="https://azzubair.ly/tools" />
 
-  <script>
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    const currentTheme = savedTheme ? savedTheme : (systemPrefersLight ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', currentTheme);
-  </script>
+  <script src="js/theme.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +208,7 @@
         <li><a href="/contact">التواصل والدفع</a></li>
       </ul>
       <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع"><i class="fas fa-moon"></i></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل النمط"><i class="fas fa-circle-half-stroke"></i></button>
         <a href="/en/tools" class="lang-switch" aria-label="English Version">EN</a>
         <button class="hamburger" id="hamburger" aria-label="القائمة"><i class="fas fa-bars"></i></button>
       </div>
@@ -775,17 +770,6 @@
   <script>
     const I18N = { total: 38, unit: 'أداة', from: 'من', reset: 'إظهار كل الأدوات' };
     (function () {
-      const root = document.documentElement;
-      const toggle = document.getElementById('themeToggle');
-      const icon = toggle.querySelector('i');
-      const applyIcon = () => { icon.className = root.getAttribute('data-theme') === 'light' ? 'fas fa-sun' : 'fas fa-moon'; };
-      applyIcon();
-      toggle.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        applyIcon();
-        localStorage.setItem('theme', next);
-      });
 
       const hamburger = document.getElementById('hamburger');
       const navLinks = document.getElementById('navLinks');

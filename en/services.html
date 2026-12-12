@@ -19,12 +19,7 @@
 
   <meta name="description" content="A comprehensive suite of linguistic, technical, and academic solutions, including Translation, Prompt Engineering, Privacy Consultation, and Academic Formatting." />
   
-  <script>
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    const currentTheme = savedTheme ? savedTheme : (systemPrefersLight ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', currentTheme);
-  </script>
+  <script src="../js/theme.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +47,7 @@
         <li><a href="/en/contact">Contact</a></li>
       </ul>
       <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fas fa-circle-half-stroke"></i></button>
         <a href="/services" class="lang-switch" aria-label="Arabic Version">AR</a>
         <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
       </div>
@@ -360,17 +355,6 @@
   <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
 
   <script>
-    const root = document.documentElement;
-    const toggle = document.getElementById('themeToggle');
-    const icon = toggle.querySelector('i');
-    if (root.getAttribute('data-theme') === 'light') { icon.className = 'fas fa-sun'; } else { icon.className = 'fas fa-moon'; }
-    toggle.addEventListener('click', () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      const newTheme = isDark ? 'light' : 'dark';
-      root.setAttribute('data-theme', newTheme);
-      icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-      localStorage.setItem('theme', newTheme);
-    });
 
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');

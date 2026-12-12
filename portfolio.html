@@ -22,12 +22,7 @@
   
   <meta name="description" content="معرض أعمالي. تطبيقات ومشاريع عملية تعكس الكفاءة التقنية ومهارات التعامل مع البيانات." />
   
-  <script>
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    const currentTheme = savedTheme ? savedTheme : (systemPrefersLight ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', currentTheme);
-  </script>
+  <script src="js/theme.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +44,7 @@
         <li><a href="/contact">التواصل والدفع</a></li>
       </ul>
       <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع"><i class="fas fa-moon"></i></button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل النمط"><i class="fas fa-circle-half-stroke"></i></button>
         <a href="/en/" class="lang-switch" aria-label="English Version">EN</a>
         <button class="hamburger" id="hamburger" aria-label="القائمة"><i class="fas fa-bars"></i></button>
       </div>
@@ -263,34 +258,37 @@
         </div>
 
         <!-- المشروع السابع: أطلس الأسنان -->
-        <div class="project-card reveal" style="background: linear-gradient(145deg, var(--bg-glass), rgba(0,0,0,0.1)); backdrop-filter: blur(16px); border: 1px solid var(--border-glass); border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap-reverse; box-shadow: var(--shadow-glass); transition: transform 0.4s ease, border-color 0.4s ease;" onmouseover="this.style.borderColor='#E0705A'; this.style.transform='translateY(-5px)';" onmouseout="this.style.borderColor='var(--border-glass)'; this.style.transform='translateY(0)';">
+        <div class="project-card reveal" style="background: linear-gradient(145deg, var(--bg-glass), rgba(0,0,0,0.1)); backdrop-filter: blur(16px); border: 1px solid var(--border-glass); border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap-reverse; box-shadow: var(--shadow-glass); filter: grayscale(0.9); transition: border-color 0.4s ease;">
 
           <div class="project-content" style="flex: 1; min-width: 300px; padding: 3rem;">
-            <div class="service-badge" style="position: relative; top: 0; right: 0; display: inline-block; margin-bottom: 15px; background: linear-gradient(135deg, #E0705A, #A33F2C);">مرجع تفاعلي · طب الأسنان</div>
+            <div class="service-badge" style="position: relative; top: 0; right: 0; display: inline-block; margin-bottom: 15px; background: linear-gradient(135deg, #94A3B8, #475569);"><i class="fas fa-hourglass-half" aria-hidden="true"></i> قيد التطوير</div>
             <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 0.35rem; font-weight: bold;">أطلس الأسنان</h3>
             <span style="display: block; direction: ltr; font-size: 1rem; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 1rem;">Dental Atlas</span>
-            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.05rem;">
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;">
               خريطة تفاعلية للأسنان بأنظمة الترقيم الثلاثة (FDI وUniversal وPalmer)، ومعجم ثنائي اللغة يضم 59 مصطلحًا، وستة مسارات تشرح الحالة خطوة بخطوة، وثماني خرافات شائعة مصنّفة، وروابط بين صحة الفم وبقية الجسم. واجهة عربية أولًا بخطوط ثمانية، ووضعان فاتح وداكن، وبلا أي تبعيات أو أدوات تتبّع.
             </p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem;">
+              <i class="fas fa-circle-info" aria-hidden="true"></i> المشروع قيد التطوير حاليًا، وسيُتاح رابطه بعد اكتماله.
+            </p>
             <div class="project-tags" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem;">
-              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: #E8A08E;">HTML / CSS / JS نقي</span>
-              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: #E8A08E;">ثلاثة أنظمة ترقيم</span>
-              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: #E8A08E;">معجم ثنائي اللغة</span>
-              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: #E8A08E;">تصميم متجاوب</span>
+              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: var(--text-muted);">HTML / CSS / JS نقي</span>
+              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: var(--text-muted);">ثلاثة أنظمة ترقيم</span>
+              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: var(--text-muted);">معجم ثنائي اللغة</span>
+              <span style="background: var(--bg-main); border: 1px solid var(--border-glass); padding: 6px 14px; border-radius: 50px; font-size: 0.9rem; color: var(--text-muted);">تصميم متجاوب</span>
             </div>
 
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <a href="https://azzubair.ly/dental-atlas/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 12px 28px; border-radius: 50px; background: #B8442F; border: none; box-shadow: 0 10px 20px rgba(184, 68, 47, 0.25);">
-                <i class="fas fa-external-link-alt"></i> افتح الأطلس
-              </a>
+              <span aria-disabled="true" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 50px; background: rgba(148, 163, 184, 0.16); color: var(--text-muted); border: 1px dashed var(--border-glass); font-weight: bold; cursor: not-allowed;">
+                <i class="fas fa-lock" aria-hidden="true"></i> غير متاح حاليًا
+              </span>
             </div>
           </div>
 
           <div class="project-image" style="flex: 1; min-width: 300px; background: var(--bg-main); display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--border-glass); position: relative; overflow: hidden; min-height: 300px;">
-            <div style="position: absolute; width: 300px; height: 300px; background: #E0705A; filter: blur(120px); opacity: 0.15; z-index: 0;"></div>
+            <div style="position: absolute; width: 300px; height: 300px; background: #94A3B8; filter: blur(120px); opacity: 0.12; z-index: 0;"></div>
             <div style="text-align: center; z-index: 1;">
-              <i class="fas fa-tooth" style="font-size: 5.5rem; color: #E0705A; margin-bottom: 20px; filter: drop-shadow(0 0 20px rgba(224, 112, 90, 0.4));"></i>
-              <h4 style="font-family: Georgia, 'Casa', serif; color: var(--text-main); font-size: 1.4rem; letter-spacing: 1px;">Dental Atlas</h4>
+              <i class="fas fa-tooth" style="font-size: 5.5rem; color: #94A3B8; margin-bottom: 20px; filter: drop-shadow(0 0 20px rgba(148, 163, 184, 0.35));"></i>
+              <h4 style="font-family: Georgia, 'Casa', serif; color: var(--text-muted); font-size: 1.4rem; letter-spacing: 1px;">Dental Atlas</h4>
               <p style="font-family: monospace, sans-serif; color: var(--text-muted); font-size: 0.85rem; letter-spacing: 2px; margin-top: 8px; direction: ltr;">Teeth · Terms · Paths</p>
             </div>
           </div>
@@ -323,17 +321,6 @@
 
   <script>
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('hidden'));
-    const root = document.documentElement;
-    const toggle = document.getElementById('themeToggle');
-    const icon = toggle.querySelector('i');
-    if (root.getAttribute('data-theme') === 'light') { icon.className = 'fas fa-sun'; } else { icon.className = 'fas fa-moon'; }
-    toggle.addEventListener('click', () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      const newTheme = isDark ? 'light' : 'dark';
-      root.setAttribute('data-theme', newTheme);
-      icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-      localStorage.setItem('theme', newTheme);
-    });
 
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
