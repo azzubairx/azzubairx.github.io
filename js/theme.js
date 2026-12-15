@@ -5,6 +5,10 @@
 (function () {
   'use strict';
 
+  /* وجود هذا الصنف يعني أن JavaScript يعمل؛ تُبنى عليه حركات الظهور،
+     فلا يختفي المحتوى إذا تعطّل السكربت. */
+  document.documentElement.classList.add('js');
+
   var STORAGE_KEY = 'theme-mode';
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
@@ -106,13 +110,36 @@
 
   function init() {
     var button = document.getElementById('themeToggle');
-    if (!button) { return; }
-    syncButton();
-    button.addEventListener('click', function () {
-      mode = nextMode();
-      storeMode(mode);
-      applyTheme();
+    if (button) {
       syncButton();
+      button.addEventListener('click', function () {
+        mode = nextMode();
+        storeMode(mode);
+        applyTheme();
+        syncButton();
+      });
+    }
+    markCurrentPage();
+  }
+
+  /* وسم الصفحة الحالية للقارئ الصوتي وللنمط البصري، مع قبول الروابط
+     الممتدة (.html) والروابط النظيفة على حد سواء. */
+  function normalizePath(value) {
+    var path = value.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '');
+    return path === '' ? '/' : path;
+  }
+
+  function markCurrentPage() {
+    var links = document.querySelectorAll('.nav-links a[href]');
+    if (!links.length) { return; }
+    var current = normalizePath(window.location.pathname);
+    Array.prototype.forEach.call(links, function (link) {
+      if (normalizePath(link.getAttribute('href')) === current) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
   }
 
