@@ -29,13 +29,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://azzubair.ly/en/" />
 
-  <script src="../js/theme.js?v=20261216-4"></script>
+  <script src="../js/theme.js?v=20261216-7"></script>
 
   <!-- Absolute path for CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rakkas&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261216-4" />
+  <link rel="stylesheet" href="/css/style.css?v=20261216-7" />
 
   <style>
     @keyframes badgePulse {
@@ -46,6 +46,8 @@
   </style>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to the content</a>
 
   <nav id="navbar">
     <div class="container">
@@ -66,6 +68,8 @@
       </div>
     </div>
   </nav>
+
+  <main id="main">
 
   <section id="hero">
     <div class="container">
@@ -105,6 +109,52 @@
     </div>
   </section>
 
+  <!-- Selected work: proof before process -->
+  <section id="featured-work">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Selected Work</h2>
+        <p>Three published projects you can try right now, from idea to deployment.</p>
+      </div>
+
+      <div class="work-grid">
+        <a class="work-card work-card--amber reveal" href="https://azzubair.ly/solaris-swahili/" target="_blank" rel="noopener noreferrer">
+          <span class="work-card-top">
+            <span class="work-card-kind">Web App</span>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </span>
+          <h3>Solaris Swahili</h3>
+          <p>Solar-driven timekeeping that measures day and night for any city in the world.</p>
+          <span class="work-card-link">Try the app <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="work-card work-card--cyan reveal" href="https://azzubair.ly/data-calculator/" target="_blank" rel="noopener noreferrer">
+          <span class="work-card-top">
+            <span class="work-card-kind">PWA</span>
+            <i class="fas fa-chart-pie" aria-hidden="true"></i>
+          </span>
+          <h3>DataDash</h3>
+          <p>A dashboard that tracks safe usage, forecasts when your data runs out, and works offline.</p>
+          <span class="work-card-link">Try the app <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>
+
+        <a class="work-card work-card--gold reveal" href="https://azzubair.ly/pharmawise/" target="_blank" rel="noopener noreferrer">
+          <span class="work-card-top">
+            <span class="work-card-kind">Pharmacy Reference</span>
+            <i class="fas fa-capsules" aria-hidden="true"></i>
+          </span>
+          <h3>PharmaWise</h3>
+          <p>295,184 interaction pairs across 2,290 drugs, with an ATC browser and clinical calculators.</p>
+          <span class="work-card-link">Try the reference <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>
+      </div>
+
+      <div class="work-more reveal">
+        <a href="/en/portfolio" class="btn btn-outline"><i class="fas fa-layer-group" aria-hidden="true"></i> See every project</a>
+      </div>
+    </div>
+  </section>
+
   <section id="how-it-works">
     <div class="container">
       <div class="section-title reveal">
@@ -131,21 +181,6 @@
     </div>
   </section>
 
-  <section id="portfolio" style="padding-top: 20px; padding-bottom: 50px;">
-    <div class="container">
-      <div class="section-title reveal" style="margin-bottom: 2rem;">
-        <h2>Portfolio & Projects</h2>
-        <p>Practical applications in tech, translation, and data management.</p>
-      </div>
-      
-      <div class="reveal" style="text-align: center;">
-        <a href="/en/portfolio" class="btn btn-outline" style="padding: 12px 35px; border-radius: 50px; font-size: 1.1rem;">
-          <i class="fas fa-layer-group" style="margin-right: 8px;"></i> View All Projects
-        </a>
-      </div>
-    </div>
-  </section>
-  
   <section style="padding-top: 0;">
     <div class="container">
       <div class="about-cta reveal">
@@ -157,7 +192,6 @@
       </div>
     </div>
   </section>
-
 
   <section id="tools-preview" style="padding-top: 0;">
     <div class="container">
@@ -172,11 +206,56 @@
     </div>
   </section>
 
-  <footer>
+    
+
+  </main>
+
+<footer>
     <div class="container">
-      <p class="copyright-text">© 2026 Azzubair Husain. All rights reserved.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/en/" class="footer-logo">Azzubair</a>
+          <p class="footer-tagline">Arabic-English translator, finance and treasury manager, and Anthropic-certified AI specialist.</p>
+          <span class="status-badge"><span class="status-dot" aria-hidden="true"></span> Available for work</span>
+        </div>
+        <nav class="footer-col" aria-label="Site">
+          <p class="footer-heading">Site</p>
+          <ul>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/about">About Me</a></li>
+            <li><a href="/en/portfolio">Portfolio</a></li>
+            <li><a href="/en/services">Services</a></li>
+            <li><a href="/en/tools">Tools</a></li>
+            <li><a href="/en/contact">Contact &amp; Payment</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Services">
+          <p class="footer-heading">Services</p>
+          <ul>
+            <li><a href="/en/services">Translation to and from Arabic</a></li>
+            <li><a href="/en/services">Proofreading and academic formatting</a></li>
+            <li><a href="/en/services">Prompt engineering and model evaluation</a></li>
+            <li><a href="/en/services">Web design and tool building</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <p class="footer-heading">Contact</p>
+          <ul>
+            <li><a href="https://t.me/azzubairx" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram</a></li>
+            <li><a href="https://wa.me/azzubairx" target="_blank" rel="noopener noreferrer"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a></li>
+            <li><a href="mailto:azzubairx@proton.me"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+            <li><a href="https://www.linkedin.com/in/azzubair-husain" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">© 2026 Azzubair Husain. All rights reserved.</p>
+        <a class="footer-lang" href="/"><i class="fas fa-language" aria-hidden="true"></i> العربية</a>
+      </div>
     </div>
   </footer>
+
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
 
   <script>
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('hidden'));
@@ -191,6 +270,14 @@
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.remove('hidden'); entry.target.classList.add('active'); observer.unobserve(entry.target); } });
     }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    if (scrollBtn) {
+      window.addEventListener("scroll", () => {
+        scrollBtn.style.display = window.scrollY > 300 ? "block" : "none";
+      }, { passive: true });
+      scrollBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    }
     
     // JS for active links in LTR/Subdirectory
     let currentPath = window.location.pathname.replace(/\/$/, "");
