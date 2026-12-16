@@ -3,14 +3,14 @@
    content updates show immediately and only falls back to cache offline. */
 'use strict';
 
-const VERSION = '20261216-7';
+const VERSION = '20261216-12';
 const CACHE_PREFIX = 'azzubair-shell-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
 /* Already loaded on every page, so precaching them costs no extra transfer. */
 const SHELL = [
-  '/css/style.css?v=20261216-7',
-  '/js/theme.js?v=20261216-7'
+  '/css/style.css?v=20261216-12',
+  '/js/theme.js?v=20261216-12'
 ];
 
 const MAIN_PAGE = /^\/(?:en\/)?(?:(?:index|about|contact|portfolio|services|tools)\.html)?$/;

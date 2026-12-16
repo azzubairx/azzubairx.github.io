@@ -23,12 +23,12 @@
   <title>Azzubair | مَن أنا</title>
   <meta name="description" content="الزبير إبراهيم — مترجم عربي ⇄ إنجليزي ومدرب لغوي للذكاء الاصطناعي. خريج لغة إنجليزية بمرتبة الشرف (91.23%)." />
   
-  <script src="js/theme.js?v=20261216-7"></script>
+  <script src="js/theme.js?v=20261216-12"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rakkas&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261216-7" />
+  <link rel="stylesheet" href="css/style.css?v=20261216-12" />
 </head>
 <body>
 
@@ -81,7 +81,7 @@
             <h2 style="font-family: 'Rakkas', serif !important; color: var(--text-main); font-size: 2.8rem; margin-bottom: 1.5rem; font-weight: 400;">الزُّبَير إبْرَاهِيم</h2>
             
             <div class="personal-voice">
-              "درست اللغة الإنجليزية لأن اللغة في نظري ليست مجرد أداة تواصل .. بل هي نظام تفكير. وحين بدأت أرصد كيف تُترجم نماذج الذكاء الاصطناعي النصوص العربية وتُجرِّدها من معناها الحقيقي، اتضح لي أن الإشكالية ليست تقنية في جوهرها؛ بل لغوية وثقافية بامتياز. هذا ما يوجِّه عملي في الترجمة والتدريب والتدريس."
+              تعلّمت الإنجليزية لأفهم كيف تعمل اللغة، لا لأحفظ قواعدها. وحين بدأت أرصد ترجمة نماذج الذكاء الاصطناعي للنصوص العربية، وجدتها تُخرج جملًا سليمة وتُسقط السياق الذي قامت عليه. من هنا صار عملي في الترجمة قائمًا على المعنى لا على المقابل الحرفي، وعلى تعليم الطالب أن يسأل عن السياق قبل أن يسأل عن المقابل.
             </div>
             
             <p>حاصل على بكالوريوس آداب في اللغة الإنجليزية بمرتبة الشرف (91.23%) من جامعة طبرق، بتخصص في اللغويات وعلم الصوتيات ونظريات الترجمة.</p>
@@ -445,7 +445,7 @@
             <li><a href="/contact">التواصل والدفع</a></li>
           </ul>
         </nav>
-        <nav class="footer-col" aria-label="الخدمات">
+        <nav class="footer-col footer-col--services" aria-label="الخدمات">
           <p class="footer-heading">الخدمات</p>
           <ul>
             <li><a href="/services">الترجمة من العربية وإليها</a></li>
@@ -483,14 +483,26 @@
     hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); hamburgerIcon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars'; });
     
     const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.remove('hidden'); entry.target.classList.add('active'); observer.unobserve(entry.target); } });
+      entries.forEach(entry => { if (entry.isIntersecting) {
+            var el = entry.target;
+            var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+            var pos = sibs.indexOf(el);
+            if (pos > 0) { el.style.transitionDelay = Math.min(pos, 5) * 70 + 'ms'; }
+            el.classList.remove('hidden'); el.classList.add('active');
+            el.addEventListener('transitionend', function onEnd(e) {
+              if (e.target !== el) return;
+              el.style.transitionDelay = '';
+              el.removeEventListener('transitionend', onEnd);
+            });
+            observer.unobserve(el);
+          } });
     }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     const scrollBtn = document.getElementById("scrollTopBtn");
     if(scrollBtn) {
       window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) { scrollBtn.style.display = "block"; } else { scrollBtn.style.display = "none"; }
+        scrollBtn.classList.toggle("is-visible", window.scrollY > 300);
       });
       scrollBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
     }

@@ -29,12 +29,12 @@
   <link rel="alternate" hreflang="en" href="https://azzubair.ly/en/tools" />
   <link rel="alternate" hreflang="x-default" href="https://azzubair.ly/tools" />
 
-  <script src="js/theme.js?v=20261216-7"></script>
+  <script src="js/theme.js?v=20261216-12"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rakkas&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261216-7" />
+  <link rel="stylesheet" href="/css/style.css?v=20261216-12" />
 
   <style>
     .skip-link { position: fixed; top: -90px; inset-inline-start: 1rem; z-index: 2000; background: var(--action, var(--primary)); color: #fff; padding: .65rem 1.1rem; border-radius: 0 0 12px 12px; font-weight: bold; font-size: .95rem; text-decoration: none; box-shadow: var(--shadow-glass); transition: top .2s ease; }
@@ -168,6 +168,15 @@
       .tool-card, .tool-open, .filter-pill, .tools-search { transition: none !important; }
       .tool-card:hover, .tool-open:hover { transform: none; }
     }
+
+    @media (max-width: 640px) {
+      .tools-hero { padding-top: 108px; }
+      .tools-filters { margin-top: 1.4rem; padding-top: 1.2rem; }
+      .filter-label { margin-bottom: .55rem; }
+      .filter-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 3px 1px; scrollbar-width: none; -ms-overflow-style: none; }
+      .filter-row::-webkit-scrollbar { display: none; }
+      .filter-pill { flex: 0 0 auto; }
+    }
   </style>
 </head>
 <body>
@@ -222,13 +231,17 @@
     <div class="container reveal">
       <div class="tools-kicker"><i class="fas fa-shield-halved" aria-hidden="true"></i> مجموعة أدوات</div>
       <h1>الأدوات والتوصيات</h1>
-      <p>أدوات الخصوصية والمتصفحات والبرامج التي أعتمد عليها في عملي اليومي، مرتبة حسب الفئة مع بيان المنصات والسعر والترخيص.</p>
+      <p>أدوات أختبرها في عملي اليومي، موسومة بحسب ما أستخدمه فعلًا وما أنصح به بعد تجربة. القائمة مختارة لا شاملة.</p>
       <div class="tools-stats">
         <span><strong>38</strong> أداة</span>
         <span><strong>9</strong> فئات</span>
         <span><i class="fas fa-rotate" aria-hidden="true"></i> تحديث نوفمبر 2026</span>
       </div>
-      <p class="tools-hint">هذه أدوات أستخدمها فعلًا وليست قائمة شاملة. ابدأ بالمجموعة التي تهمّك، أو <a href="#criteria">اقرأ كيف أختار</a>.</p>
+      <div class="tools-usage">
+        <span class="tools-usage-item is-own"><i class="fas fa-check-circle" aria-hidden="true"></i> أستخدمه</span>
+        <span class="tools-usage-item is-rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span>
+        <a class="tools-usage-link" href="#criteria">كيف أختار</a>
+      </div>
 
       <div class="tools-search" id="toolsSearchWrap" role="search">
         <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
@@ -274,7 +287,7 @@
             <h3 class="tool-name">Brave</h3>
             <a class="tool-open" href="https://brave.com/" target="_blank" rel="noopener noreferrer" aria-label="Brave — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> أستخدمه</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">يقدم تجربة Chromium مألوفة مع الخصوصية والأمان مدمجين افتراضيًا. المميزات الإضافية سهلة التعطيل ولا تؤثر على نقاط قوته.</p>
         </article>
@@ -284,7 +297,7 @@
             <h3 class="tool-name">Firefox</h3>
             <a class="tool-open" href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer" aria-label="Firefox — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">أقوى بديل غير Chromium على سطح المكتب. خيار قوي بشكل افتراضي، وبالتصلب (Hardening) يصبح واحدًا من الأفضل عالميًا.</p>
         </article>
@@ -294,7 +307,7 @@
             <h3 class="tool-name">Helium</h3>
             <a class="tool-open" href="https://helium.imput.net/" target="_blank" rel="noopener noreferrer" aria-label="Helium — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">متصفح خفيف ومفتوح المصدر مبني على Chromium، يركز على السرعة وواجهة بلا تشتيت مع احترام خصوصية المستخدم.</p>
         </article>
@@ -304,7 +317,7 @@
             <h3 class="tool-name">LibreWolf</h3>
             <a class="tool-open" href="https://librewolf.net/" target="_blank" rel="noopener noreferrer" aria-label="LibreWolf — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">نسخة مجتمعية من Firefox تطبق معظم إعدادات التصلب الموصى بها افتراضيًا، مما يوفر عليك الإعدادات اليدوية المعقدة.</p>
         </article>
@@ -314,7 +327,7 @@
             <h3 class="tool-name">Tor Browser</h3>
             <a class="tool-open" href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" aria-label="Tor Browser — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-3">متقدم</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-3">متقدم</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">يوجّه حركتك عبر شبكة Tor، مما يجعله قويًا للخصوصية الكاملة والالتفاف على الرقابة (مع التضحية بسرعة الأداء).</p>
         </article>
@@ -324,7 +337,7 @@
             <h3 class="tool-name">Mullvad Browser</h3>
             <a class="tool-open" href="https://mullvad.net/en/browser" target="_blank" rel="noopener noreferrer" aria-label="Mullvad Browser — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">متصفح طُوّر بالتعاون مع مشروع Tor ليطبّق حماية البصمة الرقمية على تصفحك العادي، دون الاتصال بشبكة Tor. خيار قوي لخصوصية جادة على سطح المكتب، لكنه قد يكسر بعض المواقع.</p>
         </article>
@@ -334,7 +347,7 @@
             <h3 class="tool-name">Safari</h3>
             <a class="tool-open" href="https://www.apple.com/safari/" target="_blank" rel="noopener noreferrer" aria-label="Safari — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat" dir="ltr">macOS · iOS</span><span class="t-tag t-engine" dir="ltr">WebKit</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat" dir="ltr">macOS · iOS</span><span class="t-tag t-engine" dir="ltr">WebKit</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">الخيار الافتراضي المعقول لمستخدمي آبل، مع أساسيات خصوصية مدمجة ووضع القفل (Lockdown Mode) على iOS. ادمجه مع إضافة حجب قوية لتغطية أفضل.</p>
         </article>
@@ -355,7 +368,7 @@
             <h3 class="tool-name">AdGuard</h3>
             <a class="tool-open" href="https://adguard.com/" target="_blank" rel="noopener noreferrer" aria-label="AdGuard — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">خيار موثوق وسهل لحجب الإعلانات والمتتبعات، ممتاز لمن يريد حجبًا فعالًا بأقل قدر من تعطيل المواقع.</p>
         </article>
@@ -365,7 +378,7 @@
             <h3 class="tool-name">Ghostery</h3>
             <a class="tool-open" href="https://www.ghostery.com/" target="_blank" rel="noopener noreferrer" aria-label="Ghostery — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Safari</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Safari</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">حاجب متتبعات وإعلانات مفتوح المصدر بواجهة صديقة للمبتدئين، ويعرض مؤشرات بصرية بسيطة لما يحجبه.</p>
         </article>
@@ -375,7 +388,7 @@
             <h3 class="tool-name">DuckDuckGo Privacy</h3>
             <a class="tool-open" href="https://duckduckgo.com/app" target="_blank" rel="noopener noreferrer" aria-label="DuckDuckGo Privacy — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">إضافة مبسطة توفر حماية شاملة من التتبع، وتعرض لك تقييمًا لدرجة خصوصية الموقع الذي تزوره.</p>
         </article>
@@ -385,7 +398,7 @@
             <h3 class="tool-name">uBlock Origin</h3>
             <a class="tool-open" href="https://ublockorigin.com/" target="_blank" rel="noopener noreferrer" aria-label="uBlock Origin — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Opera</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Opera</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">أقوى إضافة لحجب الإعلانات والمحتوى الضار. خفيفة جدًا على الموارد وقابلة للتخصيص بدرجة عالية.</p>
         </article>
@@ -395,7 +408,7 @@
             <h3 class="tool-name">uBlock Origin Lite</h3>
             <a class="tool-open" href="https://github.com/uBlockOrigin/uBlock-issues/wiki/uBlock-Origin-Lite" target="_blank" rel="noopener noreferrer" aria-label="uBlock Origin Lite — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Chrome · Edge · Safari (MV3)</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Chrome · Edge · Safari (MV3)</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">نسخة متوافقة مع قواعد (Manifest V3). تحجب أقل من الإصدار الكامل، لكنها تبقى تحسنًا معنويًا كبيرًا.</p>
         </article>
@@ -416,7 +429,7 @@
             <h3 class="tool-name">Brave Search</h3>
             <a class="tool-open" href="https://search.brave.com/" target="_blank" rel="noopener noreferrer" aria-label="Brave Search — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web · فهرس مستقل</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web · فهرس مستقل</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">يدير فهرس بحث مستقلًا خاصًا به بدل الاعتماد على Google، وهو خيار قوي لتجربة بحث مألوفة بدون تتبع.</p>
         </article>
@@ -426,7 +439,7 @@
             <h3 class="tool-name">DuckDuckGo</h3>
             <a class="tool-open" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer" aria-label="DuckDuckGo — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web · نتائج مجمّعة</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web · نتائج مجمّعة</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">يجلب النتائج أساسًا من Bing دون تمرير هويتك، وهو نقطة دخول سهلة لمن ينتقل من Google.</p>
         </article>
@@ -436,7 +449,7 @@
             <h3 class="tool-name">Kagi</h3>
             <a class="tool-open" href="https://kagi.com/" target="_blank" rel="noopener noreferrer" aria-label="Kagi — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مدفوع</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web · فهرس مستقل</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مدفوع</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web · فهرس مستقل</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">محرك بحث مدفوع بفهرس خاص، بلا إعلانات ولا تتبع. تمويله بالاشتراكات يزيل تضارب المصالح وجمع البيانات.</p>
         </article>
@@ -446,7 +459,7 @@
             <h3 class="tool-name">SearXNG</h3>
             <a class="tool-open" href="https://docs.searxng.org/" target="_blank" rel="noopener noreferrer" aria-label="SearXNG — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Web · استضافة ذاتية</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Web · استضافة ذاتية</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">محرك مجمّع مفتوح المصدر يسحب النتائج من عشرات المصادر دون تتبع استعلاماتك، وقابل للاستضافة الذاتية.</p>
         </article>
@@ -467,7 +480,7 @@
             <h3 class="tool-name">NextDNS</h3>
             <a class="tool-open" href="https://nextdns.io/?from=358r3ctt" target="_blank" rel="sponsored noopener noreferrer" aria-label="NextDNS — رابط إحالة" title="رابط إحالة"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">جميع الأجهزة</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>إحالة</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> أستخدمه</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">جميع الأجهزة</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>إحالة</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">DNS مشفّر وقابل للتخصيص بالكامل. يتيح بناء قوائم الحجب والتصفية الخاصة بك عبر جميع أجهزتك.</p>
         </article>
@@ -477,7 +490,7 @@
             <h3 class="tool-name">AdGuard DNS</h3>
             <a class="tool-open" href="https://adguard-dns.io/" target="_blank" rel="noopener noreferrer" aria-label="AdGuard DNS — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأجهزة</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأجهزة</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">خادم مشفّر مع حجب إعلانات ومتتبعات مدمج، دون تثبيت برامج. حماية منخفضة الجهد على مستوى الشبكة.</p>
         </article>
@@ -487,7 +500,7 @@
             <h3 class="tool-name">Quad9</h3>
             <a class="tool-open" href="https://www.quad9.net/" target="_blank" rel="noopener noreferrer" aria-label="Quad9 — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأجهزة</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأجهزة</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">خادم مشفّر مجاني يحترم الخصوصية مع حجب برامج ضارة مدمج، تديره مؤسسة غير ربحية سويسرية.</p>
         </article>
@@ -508,7 +521,7 @@
             <h3 class="tool-name">ProtonVPN</h3>
             <a class="tool-open" href="https://protonvpn.com/" target="_blank" rel="noopener noreferrer" aria-label="ProtonVPN — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> أستخدمه</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">VPN موثوق ومفتوح المصدر من Proton، مع طبقة مجانية سخية: بلا حدود بيانات وبلا إعلانات.</p>
         </article>
@@ -518,7 +531,7 @@
             <h3 class="tool-name">Mullvad VPN</h3>
             <a class="tool-open" href="https://mullvad.net/en/vpn" target="_blank" rel="noopener noreferrer" aria-label="Mullvad VPN — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">خدمة VPN قائمة على أرقام حسابات مجهولة ودفع نقدي، مع تدقيق منتظم وسياسة صريحة لعدم التسجيل. ليست مجانية، لكنها من أوضح الخيارات من حيث الشفافية.</p>
         </article>
@@ -528,7 +541,7 @@
             <h3 class="tool-name">Windscribe</h3>
             <a class="tool-open" href="https://windscribe.com/" target="_blank" rel="noopener noreferrer" aria-label="Windscribe — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">يقدّم طبقة مجانية سخية مع جدار حماية قابل للتكوين، وهو خيار قوي لمن يريد مرونة دون سعر مرتفع.</p>
         </article>
@@ -549,7 +562,7 @@
             <h3 class="tool-name">Signal</h3>
             <a class="tool-open" href="https://signal.org/" target="_blank" rel="noopener noreferrer" aria-label="Signal — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">أكثر تطبيقات المراسلة موثوقية: تشفير قوي، وواجهة سهلة، وتواصل عبر أسماء المستخدمين بدل رقم الهاتف.</p>
         </article>
@@ -559,7 +572,7 @@
             <h3 class="tool-name">SimpleX</h3>
             <a class="tool-open" href="https://simplex.chat/" target="_blank" rel="noopener noreferrer" aria-label="SimpleX — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-3">متقدم</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-3">متقدم</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">مراسلة لامركزية لا تتطلب رقم هاتف أو بريدًا أو حتى اسم مستخدم دائم. الأنسب للمحادثات الحساسة.</p>
         </article>
@@ -569,7 +582,7 @@
             <h3 class="tool-name">Element</h3>
             <a class="tool-open" href="https://element.io/" target="_blank" rel="noopener noreferrer" aria-label="Element — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">عميل لبروتوكول Matrix، وهو بروتوكول مراسلة لامركزي مفتوح المصدر. يمنحك غرفًا مشفّرة من الطرف إلى الطرف وتحكمًا أكبر في بياناتك، لكنه يحتاج بعض الضبط.</p>
         </article>
@@ -579,7 +592,7 @@
             <h3 class="tool-name">Telegram</h3>
             <a class="tool-open" href="https://telegram.org/" target="_blank" rel="noopener noreferrer" aria-label="Telegram — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> أستخدمه</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">تطبيق مرن وغني بالمميزات. ليس مشفّرًا من الطرف إلى الطرف افتراضيًا، لكنه الأفضل لإدارة المجتمعات ونقل الملفات الكبيرة.</p>
         </article>
@@ -600,7 +613,7 @@
             <h3 class="tool-name">Proton Mail</h3>
             <a class="tool-open" href="https://pr.tn/ref/9MWY2K9S" target="_blank" rel="sponsored noopener noreferrer" aria-label="Proton Mail — رابط إحالة" title="رابط إحالة"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Web</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>إحالة</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> أستخدمه</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Web</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>إحالة</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">تشفير بوصول صفري وتشفير من الطرف إلى الطرف بين مستخدمي Proton، وخوادم في سويسرا.</p>
         </article>
@@ -610,7 +623,7 @@
             <h3 class="tool-name">DuckDuckGo Mail</h3>
             <a class="tool-open" href="https://duckduckgo.com/email" target="_blank" rel="noopener noreferrer" aria-label="DuckDuckGo Mail — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">خاص</span><span class="t-tag t-plat">Web</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">تنشئ عنوانًا منفصلًا لكل موقع، فيبقى بريدك الحقيقي خاصًا وينقطع التتبع الخفي عبر الإيميل.</p>
         </article>
@@ -620,7 +633,7 @@
             <h3 class="tool-name">Proton Pass (Aliasing)</h3>
             <a class="tool-open" href="https://pr.tn/ref/9MWY2K9S" target="_blank" rel="sponsored noopener noreferrer" aria-label="Proton Pass (Aliasing) — رابط إحالة" title="رابط إحالة"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأنظمة</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>إحالة</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأنظمة</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>إحالة</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">مدير كلمات مرور مع خدمة إخفاء هوية مدعومة من SimpleLogin، وأكثر الطرق تكاملًا لإنشاء عناوين مؤقتة.</p>
         </article>
@@ -630,7 +643,7 @@
             <h3 class="tool-name">addy.io</h3>
             <a class="tool-open" href="https://addy.io/" target="_blank" rel="noopener noreferrer" aria-label="addy.io — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Web · إضافة متصفح</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Web · إضافة متصفح</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">خدمة إخفاء هوية مفتوحة المصدر بطبقة مجانية سخية (أسماء مستعارة غير محدودة)، وبديل قوي لـ SimpleLogin.</p>
         </article>
@@ -651,7 +664,7 @@
             <h3 class="tool-name">Bitwarden</h3>
             <a class="tool-open" href="https://bitwarden.com/" target="_blank" rel="noopener noreferrer" aria-label="Bitwarden — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأنظمة</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">جميع الأنظمة</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">مدير كلمات مرور سحابي موثوق بتشفير بمعرفة صفرية: أنت وحدك تفتح الخزنة. ويدعم الاستضافة الذاتية.</p>
         </article>
@@ -661,7 +674,7 @@
             <h3 class="tool-name">KeePassXC</h3>
             <a class="tool-open" href="https://keepassxc.org/" target="_blank" rel="noopener noreferrer" aria-label="KeePassXC — زيارة الموقع" title="زيارة الموقع"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-3">متقدم</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Local</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-3">متقدم</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Local</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">مدير كلمات مرور محلي بالكامل: بياناتك في ملف مشفّر على جهازك فقط، دون اتصال إجباري بالسحابة.</p>
         </article>
@@ -671,7 +684,7 @@
             <h3 class="tool-name">Proton Authenticator</h3>
             <a class="tool-open" href="https://proton.me/authenticator" target="_blank" rel="noopener noreferrer" aria-label="Proton Authenticator — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">تطبيق مصادقة ثنائية مجاني ومفتوح المصدر من Proton، يعمل على الجوال وسطح المكتب، ويدعم النسخ الاحتياطي المشفّر لرموزك.</p>
         </article>
@@ -681,7 +694,7 @@
             <h3 class="tool-name">2FAS</h3>
             <a class="tool-open" href="https://2fas.com/" target="_blank" rel="noopener noreferrer" aria-label="2FAS — التحميل" title="التحميل"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">macOS · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat" dir="ltr">macOS · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">تطبيق مصادقة ثنائية ممتاز: لا يتطلب حسابًا، يعمل دون اتصال، ويدعم نسخًا احتياطيًا سحابيًا مشفّرًا.</p>
         </article>
@@ -702,7 +715,7 @@
             <h3 class="tool-name">Linux (Distrochooser)</h3>
             <a class="tool-open" href="https://distrochooser.de/" target="_blank" rel="noopener noreferrer" aria-label="Linux (Distrochooser) — تجربة الأداة" title="تجربة الأداة"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">أداة مساعدة</span><span class="t-tag t-plat">Web Tool</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">أداة مساعدة</span><span class="t-tag t-plat">Web Tool</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">إذا كنت مترددًا في اختيار توزيعة لينكس الأنسب لك، تطرح عليك هذه الأداة بضعة أسئلة وتقترح التوزيعة الأنسب لك.</p>
         </article>
@@ -712,7 +725,7 @@
             <h3 class="tool-name">Ubuntu</h3>
             <a class="tool-open" href="https://ubuntu.com/" target="_blank" rel="noopener noreferrer" aria-label="Ubuntu — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Desktop · Server</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Desktop · Server</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">توزيعة لينكس الأكثر شهرة: تثبيت سهل، ومجتمع ضخم، وأول خطوة جيدة للانتقال من Windows.</p>
         </article>
@@ -722,7 +735,7 @@
             <h3 class="tool-name">Zorin OS</h3>
             <a class="tool-open" href="https://zorin.com/os/" target="_blank" rel="noopener noreferrer" aria-label="Zorin OS — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Desktop</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> أنصح به</span><span class="t-tag t-level t-level-1">مبتدئ</span><span class="t-tag t-price">مجاني/مدفوع</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Desktop</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">صُممت لتكون البديل الأسهل والأجمل لمستخدمي Windows و macOS، بواجهة مألوفة وأداء سريع.</p>
         </article>
@@ -732,7 +745,7 @@
             <h3 class="tool-name">Fedora</h3>
             <a class="tool-open" href="https://fedoraproject.org/" target="_blank" rel="noopener noreferrer" aria-label="Fedora — الموقع الرسمي" title="الموقع الرسمي"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Desktop · Workstation</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> أستخدمه</span><span class="t-tag t-level t-level-2">متوسط</span><span class="t-tag t-price">مجاني</span><span class="t-tag t-source">مفتوح المصدر</span><span class="t-tag t-plat">Desktop · Workstation</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">توزيعة قوية مدعومة من Red Hat، تقدّم التقنيات الجديدة أولًا بأول مع الحفاظ على استقرار النظام.</p>
         </article>
@@ -780,7 +793,7 @@
             <li><a href="/contact">التواصل والدفع</a></li>
           </ul>
         </nav>
-        <nav class="footer-col" aria-label="الخدمات">
+        <nav class="footer-col footer-col--services" aria-label="الخدمات">
           <p class="footer-heading">الخدمات</p>
           <ul>
             <li><a href="/services">الترجمة من العربية وإليها</a></li>
@@ -827,7 +840,19 @@
 
       const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.remove('hidden'); entry.target.classList.add('active'); observer.unobserve(entry.target); }
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+            var pos = sibs.indexOf(el);
+            if (pos > 0) { el.style.transitionDelay = Math.min(pos, 5) * 70 + 'ms'; }
+            el.classList.remove('hidden'); el.classList.add('active');
+            el.addEventListener('transitionend', function onEnd(e) {
+              if (e.target !== el) return;
+              el.style.transitionDelay = '';
+              el.removeEventListener('transitionend', onEnd);
+            });
+            observer.unobserve(el);
+          }
         });
       }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
       document.querySelectorAll('.reveal').forEach(el => { el.classList.add('hidden'); revealObserver.observe(el); });
@@ -835,7 +860,7 @@
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
       const scrollBtn = document.getElementById('scrollTopBtn');
-      window.addEventListener('scroll', () => { scrollBtn.style.display = window.scrollY > 300 ? 'block' : 'none'; }, { passive: true });
+      window.addEventListener('scroll', () => { scrollBtn.classList.toggle('is-visible', window.scrollY > 300); }, { passive: true });
       scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior }));
 
       const filtersBlock = document.querySelector('.tools-filters');

@@ -29,12 +29,12 @@
   <link rel="alternate" hreflang="en" href="https://azzubair.ly/en/tools" />
   <link rel="alternate" hreflang="x-default" href="https://azzubair.ly/tools" />
 
-  <script src="../js/theme.js?v=20261216-7"></script>
+  <script src="../js/theme.js?v=20261216-12"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rakkas&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261216-7" />
+  <link rel="stylesheet" href="/css/style.css?v=20261216-12" />
 
   <style>
     .skip-link { position: fixed; top: -90px; inset-inline-start: 1rem; z-index: 2000; background: var(--action, var(--primary)); color: #fff; padding: .65rem 1.1rem; border-radius: 0 0 12px 12px; font-weight: bold; font-size: .95rem; text-decoration: none; box-shadow: var(--shadow-glass); transition: top .2s ease; }
@@ -168,6 +168,15 @@
       .tool-card, .tool-open, .filter-pill, .tools-search { transition: none !important; }
       .tool-card:hover, .tool-open:hover { transform: none; }
     }
+
+    @media (max-width: 640px) {
+      .tools-hero { padding-top: 108px; }
+      .tools-filters { margin-top: 1.4rem; padding-top: 1.2rem; }
+      .filter-label { margin-bottom: .55rem; }
+      .filter-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 3px 1px; scrollbar-width: none; -ms-overflow-style: none; }
+      .filter-row::-webkit-scrollbar { display: none; }
+      .filter-pill { flex: 0 0 auto; }
+    }
   </style>
 </head>
 <body>
@@ -222,13 +231,17 @@
     <div class="container reveal">
       <div class="tools-kicker"><i class="fas fa-shield-halved" aria-hidden="true"></i> Toolbox</div>
       <h1>Tools & Recommendations</h1>
-      <p>Privacy tools, browsers and software I rely on day to day, grouped by what they do, with platforms, price and licence stated up front.</p>
+      <p>Tools I test in my daily work, marked as in use or recommended after trying them. A curated list, not an exhaustive one.</p>
       <div class="tools-stats">
         <span><strong>38</strong> tools</span>
         <span><strong>9</strong> categories</span>
         <span><i class="fas fa-rotate" aria-hidden="true"></i> Updated November 2026</span>
       </div>
-      <p class="tools-hint">These are tools I actually use, not an exhaustive list. Start with the group that matters to you, or <a href="#criteria">read how I choose</a>.</p>
+      <div class="tools-usage">
+        <span class="tools-usage-item is-own"><i class="fas fa-check-circle" aria-hidden="true"></i> In use</span>
+        <span class="tools-usage-item is-rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span>
+        <a class="tools-usage-link" href="#criteria">How I choose</a>
+      </div>
 
       <div class="tools-search" id="toolsSearchWrap" role="search">
         <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
@@ -274,7 +287,7 @@
             <h3 class="tool-name">Brave</h3>
             <a class="tool-open" href="https://brave.com/" target="_blank" rel="noopener noreferrer" aria-label="Brave — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> In use</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A familiar Chromium experience with privacy and security on by default. The built-in extras are easy to turn off and don’t weaken what makes it strong.</p>
         </article>
@@ -284,7 +297,7 @@
             <h3 class="tool-name">Firefox</h3>
             <a class="tool-open" href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer" aria-label="Firefox — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">The strongest non-Chromium option on desktop. Solid out of the box, and one of the best browsers anywhere once hardened.</p>
         </article>
@@ -294,7 +307,7 @@
             <h3 class="tool-name">Helium</h3>
             <a class="tool-open" href="https://helium.imput.net/" target="_blank" rel="noopener noreferrer" aria-label="Helium — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Chromium</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A lightweight, open-source Chromium browser built for speed and a distraction-free interface, with user privacy as a design goal.</p>
         </article>
@@ -304,7 +317,7 @@
             <h3 class="tool-name">LibreWolf</h3>
             <a class="tool-open" href="https://librewolf.net/" target="_blank" rel="noopener noreferrer" aria-label="LibreWolf — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A community Firefox build that ships most recommended hardening settings by default, so you skip the manual configuration.</p>
         </article>
@@ -314,7 +327,7 @@
             <h3 class="tool-name">Tor Browser</h3>
             <a class="tool-open" href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" aria-label="Tor Browser — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-3">Advanced</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-3">Advanced</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Routes your traffic through the Tor network — strong for full anonymity and censorship circumvention, at the cost of speed.</p>
         </article>
@@ -324,7 +337,7 @@
             <h3 class="tool-name">Mullvad Browser</h3>
             <a class="tool-open" href="https://mullvad.net/en/browser" target="_blank" rel="noopener noreferrer" aria-label="Mullvad Browser — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Gecko</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Built with the Tor Project to apply fingerprinting protections to ordinary browsing, without routing through Tor. A strong desktop pick for serious privacy, though it may break some sites.</p>
         </article>
@@ -334,7 +347,7 @@
             <h3 class="tool-name">Safari</h3>
             <a class="tool-open" href="https://www.apple.com/safari/" target="_blank" rel="noopener noreferrer" aria-label="Safari — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat" dir="ltr">macOS · iOS</span><span class="t-tag t-engine" dir="ltr">WebKit</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat" dir="ltr">macOS · iOS</span><span class="t-tag t-engine" dir="ltr">WebKit</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A reasonable default for Apple users, with privacy basics built in and Lockdown Mode on iOS. Pair it with a strong blocker for better coverage.</p>
         </article>
@@ -355,7 +368,7 @@
             <h3 class="tool-name">AdGuard</h3>
             <a class="tool-open" href="https://adguard.com/" target="_blank" rel="noopener noreferrer" aria-label="AdGuard — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A reliable, low-friction way to block ads and trackers — a good fit if you want effective blocking that rarely breaks sites.</p>
         </article>
@@ -365,7 +378,7 @@
             <h3 class="tool-name">Ghostery</h3>
             <a class="tool-open" href="https://www.ghostery.com/" target="_blank" rel="noopener noreferrer" aria-label="Ghostery — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Safari</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Safari</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">An open-source tracker and ad blocker with a beginner-friendly interface and simple visual cues for what it blocks.</p>
         </article>
@@ -375,7 +388,7 @@
             <h3 class="tool-name">DuckDuckGo Privacy</h3>
             <a class="tool-open" href="https://duckduckgo.com/app" target="_blank" rel="noopener noreferrer" aria-label="DuckDuckGo Privacy — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Chrome · Firefox · Edge · Safari</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A stripped-down extension that blocks trackers and shows a privacy grade for the site you’re on.</p>
         </article>
@@ -385,7 +398,7 @@
             <h3 class="tool-name">uBlock Origin</h3>
             <a class="tool-open" href="https://ublockorigin.com/" target="_blank" rel="noopener noreferrer" aria-label="uBlock Origin — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Opera</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Firefox · Chrome · Edge · Opera</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">The strongest ad and malware blocker available. Very light on resources and highly customisable.</p>
         </article>
@@ -395,7 +408,7 @@
             <h3 class="tool-name">uBlock Origin Lite</h3>
             <a class="tool-open" href="https://github.com/uBlockOrigin/uBlock-issues/wiki/uBlock-Origin-Lite" target="_blank" rel="noopener noreferrer" aria-label="uBlock Origin Lite — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Chrome · Edge · Safari (MV3)</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Chrome · Edge · Safari (MV3)</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">The Manifest V3-compatible build. It blocks less than the full version but is still a meaningful improvement over nothing.</p>
         </article>
@@ -416,7 +429,7 @@
             <h3 class="tool-name">Brave Search</h3>
             <a class="tool-open" href="https://search.brave.com/" target="_blank" rel="noopener noreferrer" aria-label="Brave Search — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web · independent index</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web · independent index</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Runs its own independent index instead of leaning on Google — a strong option for a familiar search experience without tracking.</p>
         </article>
@@ -426,7 +439,7 @@
             <h3 class="tool-name">DuckDuckGo</h3>
             <a class="tool-open" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer" aria-label="DuckDuckGo — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web · aggregated results</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web · aggregated results</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Pulls results mainly from Bing without passing your identity along — an easy entry point for people leaving Google.</p>
         </article>
@@ -436,7 +449,7 @@
             <h3 class="tool-name">Kagi</h3>
             <a class="tool-open" href="https://kagi.com/" target="_blank" rel="noopener noreferrer" aria-label="Kagi — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Paid</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web · independent index</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Paid</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web · independent index</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A paid search engine with its own index, no ads and no tracking. Subscriptions remove the conflict of interest.</p>
         </article>
@@ -446,7 +459,7 @@
             <h3 class="tool-name">SearXNG</h3>
             <a class="tool-open" href="https://docs.searxng.org/" target="_blank" rel="noopener noreferrer" aria-label="SearXNG — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Web · self-hosted</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Web · self-hosted</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">An open-source metasearch engine that queries dozens of sources without logging your searches. Self-hostable.</p>
         </article>
@@ -467,7 +480,7 @@
             <h3 class="tool-name">NextDNS</h3>
             <a class="tool-open" href="https://nextdns.io/?from=358r3ctt" target="_blank" rel="sponsored noopener noreferrer" aria-label="NextDNS — Referral link" title="Referral link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">All devices</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>Affiliate</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> In use</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">All devices</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>Affiliate</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Encrypted, fully configurable DNS. Build your own blocklists and filtering across all your devices.</p>
         </article>
@@ -477,7 +490,7 @@
             <h3 class="tool-name">AdGuard DNS</h3>
             <a class="tool-open" href="https://adguard-dns.io/" target="_blank" rel="noopener noreferrer" aria-label="AdGuard DNS — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All devices</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All devices</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">An encrypted resolver with ad and tracker blocking built in, no software to install — low-effort network-level protection.</p>
         </article>
@@ -487,7 +500,7 @@
             <h3 class="tool-name">Quad9</h3>
             <a class="tool-open" href="https://www.quad9.net/" target="_blank" rel="noopener noreferrer" aria-label="Quad9 — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All devices</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All devices</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A free, privacy-respecting encrypted resolver with malware blocking, run by a Swiss non-profit.</p>
         </article>
@@ -508,7 +521,7 @@
             <h3 class="tool-name">ProtonVPN</h3>
             <a class="tool-open" href="https://protonvpn.com/" target="_blank" rel="noopener noreferrer" aria-label="ProtonVPN — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> In use</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A well-reviewed, open-source VPN from Proton with a generous free tier: no data cap, no ads.</p>
         </article>
@@ -518,7 +531,7 @@
             <h3 class="tool-name">Mullvad VPN</h3>
             <a class="tool-open" href="https://mullvad.net/en/vpn" target="_blank" rel="noopener noreferrer" aria-label="Mullvad VPN — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A VPN built around anonymous account numbers and cash payments, with regular audits and a clear no-logs policy. Not free, but one of the clearest options in terms of transparency.</p>
         </article>
@@ -528,7 +541,7 @@
             <h3 class="tool-name">Windscribe</h3>
             <a class="tool-open" href="https://windscribe.com/" target="_blank" rel="noopener noreferrer" aria-label="Windscribe — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A generous free tier with a configurable firewall — a strong pick if you want flexibility without a high price.</p>
         </article>
@@ -549,7 +562,7 @@
             <h3 class="tool-name">Signal</h3>
             <a class="tool-open" href="https://signal.org/" target="_blank" rel="noopener noreferrer" aria-label="Signal — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">The most trusted messaging app around: strong encryption, a simple interface, and usernames instead of phone numbers.</p>
         </article>
@@ -559,7 +572,7 @@
             <h3 class="tool-name">SimpleX</h3>
             <a class="tool-open" href="https://simplex.chat/" target="_blank" rel="noopener noreferrer" aria-label="SimpleX — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-3">Advanced</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-3">Advanced</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Decentralised messaging that needs no phone number, email or permanent username. Best for sensitive conversations.</p>
         </article>
@@ -569,7 +582,7 @@
             <h3 class="tool-name">Element</h3>
             <a class="tool-open" href="https://element.io/" target="_blank" rel="noopener noreferrer" aria-label="Element — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android · iOS</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A client for Matrix, an open, decentralised messaging protocol. It gives you end-to-end encrypted rooms and more control over your data, at the cost of some setup.</p>
         </article>
@@ -579,7 +592,7 @@
             <h3 class="tool-name">Telegram</h3>
             <a class="tool-open" href="https://telegram.org/" target="_blank" rel="noopener noreferrer" aria-label="Telegram — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> In use</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Flexible and feature-rich. Not end-to-end encrypted by default, but the best option for large communities and big file transfers.</p>
         </article>
@@ -600,7 +613,7 @@
             <h3 class="tool-name">Proton Mail</h3>
             <a class="tool-open" href="https://pr.tn/ref/9MWY2K9S" target="_blank" rel="sponsored noopener noreferrer" aria-label="Proton Mail — Referral link" title="Referral link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Web</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>Affiliate</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> In use</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span><span class="t-tag t-engine" dir="ltr">Web</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>Affiliate</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Zero-access encryption plus end-to-end encryption between Proton users, with servers in Switzerland.</p>
         </article>
@@ -610,7 +623,7 @@
             <h3 class="tool-name">DuckDuckGo Mail</h3>
             <a class="tool-open" href="https://duckduckgo.com/email" target="_blank" rel="noopener noreferrer" aria-label="DuckDuckGo Mail — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Proprietary</span><span class="t-tag t-plat">Web</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Creates a separate address for every site, keeping your real inbox private and cutting hidden email tracking.</p>
         </article>
@@ -620,7 +633,7 @@
             <h3 class="tool-name">Proton Pass (Aliasing)</h3>
             <a class="tool-open" href="https://pr.tn/ref/9MWY2K9S" target="_blank" rel="sponsored noopener noreferrer" aria-label="Proton Pass (Aliasing) — Referral link" title="Referral link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All systems</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>Affiliate</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All systems</span><span class="t-tag t-affil"><i class="fas fa-link" aria-hidden="true"></i>Affiliate</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A password manager with aliasing built in, powered by SimpleLogin — the most integrated way to create throwaway addresses.</p>
         </article>
@@ -630,7 +643,7 @@
             <h3 class="tool-name">addy.io</h3>
             <a class="tool-open" href="https://addy.io/" target="_blank" rel="noopener noreferrer" aria-label="addy.io — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Web · browser extension</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Web · browser extension</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">An open-source aliasing service with one of the most generous free tiers (unlimited aliases) — a strong SimpleLogin alternative.</p>
         </article>
@@ -651,7 +664,7 @@
             <h3 class="tool-name">Bitwarden</h3>
             <a class="tool-open" href="https://bitwarden.com/" target="_blank" rel="noopener noreferrer" aria-label="Bitwarden — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All systems</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">All systems</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A trusted cloud password manager with zero-knowledge encryption: only you can open the vault. Self-hosting is supported.</p>
         </article>
@@ -661,7 +674,7 @@
             <h3 class="tool-name">KeePassXC</h3>
             <a class="tool-open" href="https://keepassxc.org/" target="_blank" rel="noopener noreferrer" aria-label="KeePassXC — Visit site" title="Visit site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-3">Advanced</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Local</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-3">Advanced</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux</span><span class="t-tag t-engine" dir="ltr">Local</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A fully local password manager: your data lives in an encrypted file on your own device, with no forced cloud sync.</p>
         </article>
@@ -671,7 +684,7 @@
             <h3 class="tool-name">Proton Authenticator</h3>
             <a class="tool-open" href="https://proton.me/authenticator" target="_blank" rel="noopener noreferrer" aria-label="Proton Authenticator — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">Windows · macOS · Linux · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Free, open-source two-factor authentication from Proton, with mobile and desktop apps and encrypted backup of your codes.</p>
         </article>
@@ -681,7 +694,7 @@
             <h3 class="tool-name">2FAS</h3>
             <a class="tool-open" href="https://2fas.com/" target="_blank" rel="noopener noreferrer" aria-label="2FAS — Download" title="Download"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">macOS · Android</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat" dir="ltr">macOS · Android</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">An excellent authenticator: no account required, works offline, and supports encrypted cloud backups.</p>
         </article>
@@ -702,7 +715,7 @@
             <h3 class="tool-name">Linux (Distrochooser)</h3>
             <a class="tool-open" href="https://distrochooser.de/" target="_blank" rel="noopener noreferrer" aria-label="Linux (Distrochooser) — Try the tool" title="Try the tool"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Helper tool</span><span class="t-tag t-plat">Web Tool</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Helper tool</span><span class="t-tag t-plat">Web Tool</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Not sure which Linux distribution fits you? This tool asks a few questions and suggests one.</p>
         </article>
@@ -712,7 +725,7 @@
             <h3 class="tool-name">Ubuntu</h3>
             <a class="tool-open" href="https://ubuntu.com/" target="_blank" rel="noopener noreferrer" aria-label="Ubuntu — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Desktop · Server</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Desktop · Server</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">The best-known Linux distribution: easy installation, a huge community, and a good first step away from Windows.</p>
         </article>
@@ -722,7 +735,7 @@
             <h3 class="tool-name">Zorin OS</h3>
             <a class="tool-open" href="https://zorin.com/os/" target="_blank" rel="noopener noreferrer" aria-label="Zorin OS — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Desktop</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--rec"><i class="fas fa-circle-info" aria-hidden="true"></i> Recommended</span><span class="t-tag t-level t-level-1">Beginner</span><span class="t-tag t-price">Free/paid</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Desktop</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">Built as the easiest, most familiar alternative for Windows and macOS users, with a polished interface and fast performance.</p>
         </article>
@@ -732,7 +745,7 @@
             <h3 class="tool-name">Fedora</h3>
             <a class="tool-open" href="https://fedoraproject.org/" target="_blank" rel="noopener noreferrer" aria-label="Fedora — Official site" title="Official site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
-          <div class="tool-tags"><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Desktop · Workstation</span></div>
+          <div class="tool-tags"><span class="t-tag tool-use tool-use--own"><i class="fas fa-check-circle" aria-hidden="true"></i> In use</span><span class="t-tag t-level t-level-2">Intermediate</span><span class="t-tag t-price">Free</span><span class="t-tag t-source">Open source</span><span class="t-tag t-plat">Desktop · Workstation</span></div>
           <span class="tool-rule" aria-hidden="true"></span>
           <p class="tool-desc">A strong, Red Hat-backed distribution that ships new technology early while keeping the system stable.</p>
         </article>
@@ -780,7 +793,7 @@
             <li><a href="/en/contact">Contact &amp; Payment</a></li>
           </ul>
         </nav>
-        <nav class="footer-col" aria-label="Services">
+        <nav class="footer-col footer-col--services" aria-label="Services">
           <p class="footer-heading">Services</p>
           <ul>
             <li><a href="/en/services">Translation to and from Arabic</a></li>
@@ -827,7 +840,19 @@
 
       const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.remove('hidden'); entry.target.classList.add('active'); observer.unobserve(entry.target); }
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+            var pos = sibs.indexOf(el);
+            if (pos > 0) { el.style.transitionDelay = Math.min(pos, 5) * 70 + 'ms'; }
+            el.classList.remove('hidden'); el.classList.add('active');
+            el.addEventListener('transitionend', function onEnd(e) {
+              if (e.target !== el) return;
+              el.style.transitionDelay = '';
+              el.removeEventListener('transitionend', onEnd);
+            });
+            observer.unobserve(el);
+          }
         });
       }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
       document.querySelectorAll('.reveal').forEach(el => { el.classList.add('hidden'); revealObserver.observe(el); });
@@ -835,7 +860,7 @@
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
       const scrollBtn = document.getElementById('scrollTopBtn');
-      window.addEventListener('scroll', () => { scrollBtn.style.display = window.scrollY > 300 ? 'block' : 'none'; }, { passive: true });
+      window.addEventListener('scroll', () => { scrollBtn.classList.toggle('is-visible', window.scrollY > 300); }, { passive: true });
       scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior }));
 
       const filtersBlock = document.querySelector('.tools-filters');

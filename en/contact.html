@@ -20,12 +20,12 @@
   <title>Azzubair | Contact & Payment</title>
   <meta name="description" content="Contact me now to request a quote or start a new project. Payments accepted via LYPAY, ONEPAY, NAB Mobile, and Binance Pay." />
   
-  <script src="../js/theme.js?v=20261216-7"></script>
+  <script src="../js/theme.js?v=20261216-12"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rakkas&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261216-7" />
+  <link rel="stylesheet" href="/css/style.css?v=20261216-12" />
   
   <!-- Flatpickr -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -173,7 +173,7 @@
             <li><a href="/en/contact">Contact &amp; Payment</a></li>
           </ul>
         </nav>
-        <nav class="footer-col" aria-label="Services">
+        <nav class="footer-col footer-col--services" aria-label="Services">
           <p class="footer-heading">Services</p>
           <ul>
             <li><a href="/en/services">Translation to and from Arabic</a></li>
@@ -210,14 +210,26 @@
     hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); hamburgerIcon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars'; });
     
     const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.remove('hidden'); entry.target.classList.add('active'); observer.unobserve(entry.target); } });
+      entries.forEach(entry => { if (entry.isIntersecting) {
+            var el = entry.target;
+            var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+            var pos = sibs.indexOf(el);
+            if (pos > 0) { el.style.transitionDelay = Math.min(pos, 5) * 70 + 'ms'; }
+            el.classList.remove('hidden'); el.classList.add('active');
+            el.addEventListener('transitionend', function onEnd(e) {
+              if (e.target !== el) return;
+              el.style.transitionDelay = '';
+              el.removeEventListener('transitionend', onEnd);
+            });
+            observer.unobserve(el);
+          } });
     }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     const scrollBtn = document.getElementById("scrollTopBtn");
     if (scrollBtn) {
       window.addEventListener("scroll", () => {
-        scrollBtn.style.display = window.scrollY > 300 ? "block" : "none";
+        scrollBtn.classList.toggle("is-visible", window.scrollY > 300);
       }, { passive: true });
       scrollBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
     }

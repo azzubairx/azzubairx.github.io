@@ -20,12 +20,12 @@
   <title>Azzubair | About Me</title>
   <meta name="description" content="Azzubair Husain — Arabic ⇄ English Translator and AI Linguistic Evaluator. English Language Honours Graduate (91.23%)." />
   
-  <script src="../js/theme.js?v=20261216-7"></script>
+  <script src="../js/theme.js?v=20261216-12"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rakkas&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261216-7" />
+  <link rel="stylesheet" href="/css/style.css?v=20261216-12" />
 </head>
 <body>
 
@@ -73,7 +73,7 @@
             <h2 style="color: var(--text-main); font-size: 2.8rem; margin-bottom: 1.5rem; font-weight: bold;">Azzubair Husain</h2>
             
             <div class="personal-voice">
-              "I studied the English language because language, to me, is not just a communication tool... it's a system of thought. When I started observing how AI models translate Arabic texts and strip them of their true meaning, it became clear that the issue isn't inherently technical; it's profoundly linguistic and cultural. This insight guides my work in translation, training, and teaching."
+              I learned English to understand how language works, not to memorise its rules. Watching AI models translate Arabic, I found they produce clean sentences and drop the context those sentences were built on. That is why my translation work rests on meaning rather than a literal equivalent, and why I teach students to ask about context before they ask for an equivalent.
             </div>
             
             <p>Holds a B.A. in English Language with Honours (91.23%) from Tobruk University, specialising in linguistics, phonetics, and translation theories.</p>
@@ -409,7 +409,7 @@
             <li><a href="/en/contact">Contact &amp; Payment</a></li>
           </ul>
         </nav>
-        <nav class="footer-col" aria-label="Services">
+        <nav class="footer-col footer-col--services" aria-label="Services">
           <p class="footer-heading">Services</p>
           <ul>
             <li><a href="/en/services">Translation to and from Arabic</a></li>
@@ -446,14 +446,26 @@
     hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); hamburgerIcon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars'; });
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.remove('hidden'); entry.target.classList.add('active'); observer.unobserve(entry.target); } });
+      entries.forEach(entry => { if (entry.isIntersecting) {
+            var el = entry.target;
+            var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+            var pos = sibs.indexOf(el);
+            if (pos > 0) { el.style.transitionDelay = Math.min(pos, 5) * 70 + 'ms'; }
+            el.classList.remove('hidden'); el.classList.add('active');
+            el.addEventListener('transitionend', function onEnd(e) {
+              if (e.target !== el) return;
+              el.style.transitionDelay = '';
+              el.removeEventListener('transitionend', onEnd);
+            });
+            observer.unobserve(el);
+          } });
     }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
     document.querySelectorAll('.reveal').forEach(el => { el.classList.add('hidden'); revealObserver.observe(el); });
 
     const scrollBtn = document.getElementById("scrollTopBtn");
     if(scrollBtn) {
       window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) { scrollBtn.style.display = "block"; } else { scrollBtn.style.display = "none"; }
+        scrollBtn.classList.toggle("is-visible", window.scrollY > 300);
       });
       scrollBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
     }
