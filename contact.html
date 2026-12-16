@@ -24,12 +24,12 @@
   
   <meta name="description" content="تواصل معي الآن لطلب تسعيرة أو بدء مشروعك الجديد. أقبل الدفع عبر LYPAY، ONEPAY، NAB Mobile، و Binance Pay." />
   
-  <script src="js/theme.js?v=20261216-12"></script>
+  <script src="js/theme.js?v=20261216-16"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Rakkas&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261216-12" />
+  <link rel="stylesheet" href="css/style.css?v=20261216-16" />
   
   <!-- مكتبة التقويم (Flatpickr) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -214,27 +214,45 @@
     hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); hamburgerIcon.className = navLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars'; });
     document.querySelectorAll('.nav-links a').forEach(link => { link.addEventListener('click', () => { navLinks.classList.remove('active'); hamburgerIcon.className = 'fas fa-bars'; }); });
     
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => { if (entry.isIntersecting) {
-            var el = entry.target;
-            var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
-            var pos = sibs.indexOf(el);
-            if (pos > 0) { el.style.transitionDelay = Math.min(pos, 5) * 70 + 'ms'; }
-            el.classList.remove('hidden'); el.classList.add('active');
-            el.addEventListener('transitionend', function onEnd(e) {
-              if (e.target !== el) return;
-              el.style.transitionDelay = '';
-              el.removeEventListener('transitionend', onEnd);
-            });
-            observer.unobserve(el);
-          } });
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) revealEl(entry.target); });
     }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+
+    function revealEl(el) {
+      if (!el.classList.contains('hidden')) return;
+      var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
+      var pos = sibs.indexOf(el);
+      if (pos > 0) el.style.transitionDelay = Math.min(pos, 5) * 70 + 'ms';
+      el.classList.remove('hidden');
+      el.classList.add('active');
+      el.addEventListener('transitionend', function onEnd(e) {
+        if (e.target !== el) return;
+        el.style.transitionDelay = '';
+        el.removeEventListener('transitionend', onEnd);
+      });
+      revealObserver.unobserve(el);
+    }
+
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+    /* شبكة أمان: القفز أو تمرير سريع لا يترك قسمًا مخفيًّا، مع الحفاظ على تدرّج البطاقات */
+    var lastScrollY = -1e9;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      var jumped = Math.abs(y - lastScrollY) > window.innerHeight * 0.6;
+      lastScrollY = y;
+      document.querySelectorAll('.reveal.hidden').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < window.innerHeight * 0.35 || (jumped && r.top < window.innerHeight)) revealEl(el);
+      });
+    }, { passive: true });
+
     const scrollBtn = document.getElementById("scrollTopBtn");
+      const siteFooter = document.querySelector("footer");
+      const scrollVisible = () => window.scrollY > 300 && !(siteFooter && siteFooter.getBoundingClientRect().top < window.innerHeight - 40);
     if (scrollBtn) {
       window.addEventListener("scroll", () => {
-        scrollBtn.classList.toggle("is-visible", window.scrollY > 300);
+        scrollBtn.classList.toggle("is-visible", scrollVisible());
       }, { passive: true });
       scrollBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
     }

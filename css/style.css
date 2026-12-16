@@ -1390,11 +1390,13 @@ html.js .reveal.hidden { opacity: 0; transform: translateY(18px); }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
     .footer-brand { grid-column: 1 / -1; }
     .footer-brand .footer-tagline { display: none; }
-    .footer-logo { font-size: 1.9rem; margin-bottom: 0.5rem; }
+    .footer-logo { font-size: 1.9rem; margin-bottom: 0.5rem; margin-inline-end: 0.6rem; }
+    .footer-brand .status-badge { margin-bottom: 0.5rem; vertical-align: middle; }
     .footer-col--services { display: none; }
     .footer-col ul { gap: 0.35rem; }
     .footer-heading { margin-bottom: 0.5rem; }
     .footer-bottom { margin-top: 1.25rem; padding-top: 1rem; gap: 0.4rem 0.75rem; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .footer-lang { display: none; }
     .copyright-text { font-size: 0.82rem; }
 }
 
